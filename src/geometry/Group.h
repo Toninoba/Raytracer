@@ -13,8 +13,8 @@ public:
 
     Group() = default;
 
-    Intersections localIntersect(const Ray &ray) const override;
-    Vec4f localNormalAt(const Vec4f &point) const override;
+    [[nodiscard]] Intersections localIntersect(const Ray &ray) const override;
+    [[nodiscard]] Vec4f localNormalAt(const Vec4f &point) const override;
 
     void addChild(std::unique_ptr<Shape> shape);
     [[nodiscard]] const std::vector<std::unique_ptr<Shape>>& getChildren() const {

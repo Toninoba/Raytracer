@@ -112,6 +112,40 @@
           "reflective": 0.15,
           "color": [0.2,0.902,0.188]
         }
+      },
+      {
+        "type" : "Group",
+        "objects" : [
+          {
+            "type" : "Sphere",
+            "transform" : [
+              {"translate":  [3, 0, 0]}
+            ]
+          },
+          {
+            "type" : "Cube"
+          },
+          {
+            "type" : "Group",
+            "objects" : [
+              {
+                "type" : "Sphere",
+                "transform" : [
+                  {"translate":  [3, 0, 0]}
+                ]
+              },
+              {
+                "type" : "Cube"
+              }
+            ],
+            "transform" : [
+              {"translate" :  [0,4,0]}
+            ]
+          }
+        ],
+        "transform" : [
+          {"scaling" :  [2,2,2]}
+        ]
       }
     ]
   }
