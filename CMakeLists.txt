@@ -102,6 +102,8 @@ add_library(geometry STATIC
         src/geometry/Cone.h
         src/geometry/Triangle.cpp
         src/geometry/Triangle.h
+        src/geometry/Group.cpp
+        src/geometry/Group.h
 )
 
 target_include_directories(geometry PUBLIC
@@ -379,6 +381,15 @@ target_link_libraries(test_world_parser PRIVATE
         world_parser
 )
 
+# Group tests
+
+add_executable(test_groups src/tests/test_groups.cpp)
+
+target_link_libraries(test_groups PRIVATE
+        doctest::doctest
+        geometry
+)
+
 
 target_compile_definitions(test_world_parser PRIVATE
         PROJECT_ROOT_DIR="${CMAKE_SOURCE_DIR}"
@@ -399,4 +410,6 @@ add_test(NAME TestCanvas COMMAND test_canvas)
 add_test(NAME TestPattern COMMAND test_pattern)
 add_test(NAME TestRefraction COMMAND test_refraction)
 add_test(NAME TestReflection COMMAND test_reflection)
+add_test(NAME TestWorldParser COMMAND test_world_parser)
+add_test(NAME TestGroups COMMAND test_groups)
 

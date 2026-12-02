@@ -10,6 +10,7 @@
 #include "Cube.h"
 #include "Cylinder.h"
 #include "GradientPattern.h"
+#include "Group.h"
 #include "JsonParser.h"
 #include "JsonValue.h"
 #include "MatrixTransformations.h"
@@ -89,7 +90,9 @@ std::unique_ptr<Shape> WorldBuilder::processShape(const JsonValue &value) {
 
     std::unique_ptr<Shape> shape;
 
+    // check if current object contains type attribute
     if (value.contains("type")) {
+        // get a shape object (unique pointer) without any data
         shape = getShapeType(value.at("type"));
     }
     else {
@@ -161,6 +164,22 @@ std::unique_ptr<Shape> WorldBuilder::processShape(const JsonValue &value) {
         shape->material().pattern = getPattern(value.at("pattern"));
     }
 
+    // process Groups
+    if (auto* group = dynamic_cast<Group*>(shape.get())) {
+        // group contains an array named objects, parse any object inside that array and add it to the group
+        if (value.contains("objects")) {
+            const auto& objects = value.at("objects");
+
+            if (!objects.isArray()) {
+                throw std::invalid_argument("objects must be an array");
+            }
+
+            for (std::size_t i = 0; i < objects.size(); ++i) {
+                group->addChild(processShape(objects[i]));
+            }
+        }
+    }
+
     return std::move(shape);
 }
 
@@ -183,6 +202,9 @@ std::unique_ptr<Shape> WorldBuilder::getShapeType(const JsonValue &shape) {
     }
     if (type == "cylinder") {
         return std::make_unique<Cylinder>();
+    }
+    if (type == "group") {
+        return std::make_unique<Group>();
     }
 
     throw std::invalid_argument("Shape not recognised when building world");

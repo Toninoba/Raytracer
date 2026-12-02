@@ -93,6 +93,8 @@ The `objects` array contains all the geometric shapes in your world.
     *   `"cube"`
     *   `"cylinder"`
     *   `"cone"`
+    *   `"triangle"`
+    * "[group](#Groups)"
 *   **`transform`** *(Array of Objects, Optional)*: Geometric transformations (see [Transformations](#transformations)).
 *   **`material`** *(Object, Optional)*: Surface properties (see [Materials](#materials)).
 *   **`pattern`** *(Object, Optional)*: Surface patterns (see [Patterns](#patterns)).
@@ -103,6 +105,12 @@ If the `type` is `"cylinder"` or `"cone"`, the following optional properties can
 *   **`min`** *(Number, Optional)*: The minimum extent/truncation of the shape along the y-axis.
 *   **`max`** *(Number, Optional)*: The maximum extent/truncation of the shape along the y-axis.
 *   **`closed`** *(Boolean, Optional)*: If `true`, the ends of the cylinder/cone are capped.
+
+---
+
+### Groups
+If the `type` is `"group"`, pass children objects by creating the
+property `"objects"`, which is an array and fill it with new objects (such as a `"sphere"` or a `"group"` itself).
 
 ---
 
